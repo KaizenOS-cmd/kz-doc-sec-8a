@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Document Security Framework — Kaizen OS</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0E0E0F; color:#F4F6FA; font-family:'Inter',sans-serif; line-height:1.7; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px; }
+  h1 { font-family:'Libre Baskerville',serif; font-weight:700; color:#00D4FF; font-size:2.4em; margin-bottom:8px; }
+  h2 { font-family:'Libre Baskerville',serif; font-weight:700; color:#00D4FF; font-size:1.6em; margin:40px 0 16px; border-bottom:1px solid #1a1a1b; padding-bottom:8px; }
+  h3 { font-family:'Inter',sans-serif; font-weight:600; color:#F4F6FA; font-size:1.15em; margin:24px 0 10px; }
+  p { margin-bottom:14px; color:#c8ccd4; }
+  .subtitle { color:#00FF94; font-family:'Inter',sans-serif; font-weight:600; font-size:1.05em; margin-bottom:24px; }
+  .hero { text-align:center; padding:60px 0 40px; border-bottom:1px solid #1a1a1b; margin-bottom:40px; }
+  .hero p { color:#888; max-width:640px; margin:0 auto 16px; }
+  .badge { display:inline-block; background:#00D4FF15; color:#00D4FF; border:1px solid #00D4FF40; border-radius:20px; padding:4px 16px; font-size:0.8em; font-weight:600; letter-spacing:0.5px; margin-bottom:16px; }
+  .card { background:#141416; border:1px solid #1f1f22; border-radius:12px; padding:28px; margin-bottom:20px; }
+  .card:hover { border-color:#00D4FF40; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .metric { text-align:center; padding:24px; }
+  .metric .num { font-family:'Libre Baskerville',serif; font-size:2.4em; color:#00D4FF; font-weight:700; }
+  .metric .label { color:#888; font-size:0.85em; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; }
+  th { background:#141416; color:#00D4FF; text-align:left; padding:12px 16px; font-weight:600; font-size:0.85em; text-transform:uppercase; letter-spacing:0.5px; }
+  td { padding:12px 16px; border-bottom:1px solid #1a1a1b; color:#c8ccd4; font-size:0.9em; }
+  tr:hover td { background:#141416; }
+  .tag { display:inline-block; padding:2px 10px; border-radius:10px; font-size:0.75em; font-weight:600; }
+  .tag-green { background:#00FF9420; color:#00FF94; }
+  .tag-cyan { background:#00D4FF20; color:#00D4FF; }
+  .tag-yellow { background:#FFD60020; color:#FFD600; }
+  .tag-red { background:#FF4D4D20; color:#FF4D4D; }
+  .checklist { list-style:none; padding:0; }
+  .checklist li { padding:10px 0; border-bottom:1px solid #1a1a1b; display:flex; align-items:flex-start; gap:10px; color:#c8ccd4; }
+  .checklist li::before { content:'◻'; color:#00D4FF; font-size:1.1em; flex-shrink:0; }
+  .cta { display:inline-block; background:#00D4FF; color:#0E0E0F; padding:14px 32px; border-radius:8px; font-weight:700; text-decoration:none; font-size:1em; margin-top:16px; }
+  .cta:hover { background:#00bfe6; }
+  .footer { text-align:center; padding:40px 0 20px; border-top:1px solid #1a1a1b; margin-top:60px; color:#555; font-size:0.8em; }
+  .footer span { color:#00D4FF; }
+  .progress-bar { background:#1a1a1b; border-radius:8px; height:8px; overflow:hidden; margin:8px 0; }
+  .progress-fill { height:100%; border-radius:8px; background:linear-gradient(90deg,#00D4FF,#00FF94); }
+  .accordion { cursor:pointer; background:#141416; border:1px solid #1f1f22; border-radius:8px; padding:16px 20px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+  .accordion:hover { border-color:#00D4FF40; }
+  .accordion-body { display:none; padding:16px 20px; background:#0E0E0F; border:1px solid #1f1f22; border-top:0; border-radius:0 0 8px 8px; margin-top:-9px; margin-bottom:8px; }
+  .accordion-body.open { display:block; }
+  code { background:#1a1a1b; color:#00D4FF; padding:2px 6px; border-radius:4px; font-family:'Courier New',monospace; font-size:0.88em; }
+  .hex-logo { width:48px; height:48px; margin:0 auto 16px; }
+  .nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; justify-content:center; }
+  .nav a { color:#888; text-decoration:none; padding:6px 14px; border:1px solid #1f1f22; border-radius:6px; font-size:0.82em; }
+  .nav a:hover { color:#00D4FF; border-color:#00D4FF40; }
+</style>
+
+</head>
+<body>
+<div class="container">
+<div class="hero">
+  <div class="badge">KAIZEN OS · DOC SECURITY</div>
+  <h1>Document Security Framework</h1>
+  <p class="subtitle">Classify, control, and protect your HRIS operational documentation.</p>
+</div>
+
+<h2>HRIS Document Security & Access Control Framework</h2>
+<p>Your HRIS documentation is a liability if it’s not secured properly. Configuration guides, security group matrices, integration specs — in the wrong hands, these are blueprints for unauthorized access. This framework gives you the controls to protect your operational documentation like the critical asset it is.</p>
+
+<div class="grid">
+  <div class="card metric"><div class="num">4</div><div class="label">Classification Tiers</div></div>
+  <div class="card metric"><div class="num">6</div><div class="label">Control Areas</div></div>
+  <div class="card metric"><div class="num">24</div><div class="label">Security Controls</div></div>
+</div>
+
+<h2>Part 1: Document Classification System</h2>
+<p>Not all HRIS documents carry the same risk. Think of classification like security clearance levels in government — each level has different access rules, handling procedures, and distribution controls.</p>
+
+<table>
+<tr><th>Tier</th><th>Classification</th><th>Description</th><th>Examples</th><th>Access</th></tr>
+<tr><td><span class="tag tag-green">T1</span></td><td>Public</td><td>Non-sensitive, general knowledge</td><td>User guides, FAQ, training materials</td><td>All employees</td></tr>
+<tr><td><span class="tag tag-cyan">T2</span></td><td>Internal</td><td>Operational docs with limited sensitivity</td><td>Process docs, SLAs, intake procedures</td><td>HR + IT teams</td></tr>
+<tr><td><span class="tag tag-yellow">T3</span></td><td>Confidential</td><td>Configuration details, security architecture</td><td>Security group matrices, integration specs, BP configs</td><td>HRIS team + named approvers</td></tr>
+<tr><td><span class="tag tag-red">T4</span></td><td>Restricted</td><td>Critical access info, audit evidence</td><td>ISU credentials, admin access lists, audit findings, penetration test results</td><td>Named individuals only</td></tr>
+</table>
+
+<h2>Part 2: Access Control Matrix</h2>
+
+<div class="accordion"><strong>Role-Based Access Rules</strong><span class="arrow">▼</span></div>
+<div class="accordion-body">
+<table>
+<tr><th>Role</th><th>T1 Public</th><th>T2 Internal</th><th>T3 Confidential</th><th>T4 Restricted</th></tr>
+<tr><td>All Employees</td><td><span class="tag tag-green">Read</span></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>HR Business Partners</td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-green">Read</span></td><td>—</td><td>—</td></tr>
+<tr><td>HR Shared Services</td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-cyan">Read/Edit</span></td><td><span class="tag tag-green">Read</span></td><td>—</td></tr>
+<tr><td>HRIS Analysts</td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-cyan">Read/Edit</span></td><td><span class="tag tag-cyan">Read/Edit</span></td><td><span class="tag tag-green">Read</span></td></tr>
+<tr><td>HRIS Manager</td><td><span class="tag tag-cyan">Full</span></td><td><span class="tag tag-cyan">Full</span></td><td><span class="tag tag-cyan">Full</span></td><td><span class="tag tag-cyan">Read/Edit</span></td></tr>
+<tr><td>IT Security</td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-cyan">Read/Edit</span></td><td><span class="tag tag-cyan">Read/Edit</span></td></tr>
+<tr><td>Internal Audit</td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-green">Read</span></td><td><span class="tag tag-green">Read</span></td></tr>
+<tr><td>HR Director/VP</td><td><span class="tag tag-cyan">Full</span></td><td><span class="tag tag-cyan">Full</span></td><td><span class="tag tag-cyan">Full</span></td><td><span class="tag tag-cyan">Full</span></td></tr>
+</table>
+</div>
+
+<h2>Part 3: Document Handling Procedures</h2>
+
+<div class="accordion"><strong>T1 — Public Documents</strong><span class="arrow">▼</span></div>
+<div class="accordion-body">
+<ul class="checklist">
+<li>Can be stored on shared drives, wikis, or knowledge bases accessible to all employees</li>
+<li>No special handling required for sharing or distribution</li>
+<li>Review annually for accuracy and relevance</li>
+<li>Remove any T2+ information that may have been inadvertently included</li>
+</ul>
+</div>
+
+<div class="accordion"><strong>T2 — Internal Documents</strong><span class="arrow">▼</span></div>
+<div class="accordion-body">
+<ul class="checklist">
+<li>Store on team-restricted SharePoint/Drive with HR + IT access only</li>
+<li>Do not share outside the organization without manager approval</li>
+<li>Apply "Internal Use Only" watermark to printed copies</li>
+<li>Review quarterly for classification accuracy — escalate to T3 if sensitivity increases</li>
+<li>Require team membership for access — no public links</li>
+</ul>
+</div>
+
+<div class="accordion"><strong>T3 — Confidential Documents</strong><span class="arrow">▼</span></div>
+<div class="accordion-body">
+<ul class="checklist">
+<li>Store on restricted-access folders with named-user permissions only</li>
+<li>Enable audit logging on all access and modifications</li>
+<li>Require approval from HRIS Manager for new access grants</li>
+<li>Apply "Confidential — HRIS" watermark to all copies</li>
+<li>Prohibit downloading to personal devices or external storage</li>
+<li>Review access list monthly — remove inactive users</li>
+<li>Version control required — track all changes with timestamps</li>
+</ul>
+</div>
+
+<div class="accordion"><strong>T4 — Restricted Documents</strong><span class="arrow">▼</span></div>
+<div class="accordion-body">
+<ul class="checklist">
+<li>Store in password-protected, encrypted locations only</li>
+<li>Named-individual access only — no group permissions</li>
+<li>Require dual approval (HRIS Manager + IT Security) for access grants</li>
+<li>Enable real-time alerts on all access events</li>
+<li>Prohibit any form of copying, printing, or external transmission</li>
+<li>30-day access expiration — must be re-approved</li>
+<li>Destroy/archive per retention schedule — never leave stale copies</li>
+<li>Annual classification review — declassify to T3 when risk reduces</li>
+</ul>
+</div>
+
+<h2>Part 4: Platform Security Standards</h2>
+<div class="card">
+<table>
+<tr><th>Platform</th><th>Minimum Controls</th><th>T3/T4 Additional Controls</th></tr>
+<tr><td>SharePoint / OneDrive</td><td>Team-level permissions, no anonymous links</td><td>Sensitivity labels, DLP policies, audit logging</td></tr>
+<tr><td>Confluence / Notion</td><td>Space-level restrictions, SSO required</td><td>Page-level permissions, export disabled, API restrictions</td></tr>
+<tr><td>Google Drive</td><td>Shared drive with member-only access</td><td>IRM (Information Rights Management), download disabled</td></tr>
+<tr><td>Local/Network Drives</td><td>Folder ACLs, domain authentication</td><td>Encryption at rest, backup with same classification level</td></tr>
+<tr><td>Email</td><td>Internal only for T2+</td><td>T3: encrypted email only. T4: do not email — use secure portal</td></tr>
+</table>
+</div>
+
+<h2>Part 5: Incident Response for Document Breaches</h2>
+<div class="card">
+<p style="color:#FF4D4D;font-weight:600;">When a classified document is shared, leaked, or accessed without authorization:</p>
+<table>
+<tr><th>Step</th><th>Action</th><th>Owner</th><th>Timeline</th></tr>
+<tr><td>1</td><td>Identify the document classification and scope of exposure</td><td>HRIS Manager</td><td>Within 1 hour</td></tr>
+<tr><td>2</td><td>Revoke unauthorized access immediately</td><td>IT Security</td><td>Within 2 hours</td></tr>
+<tr><td>3</td><td>Assess impact — what information was exposed, to whom</td><td>HRIS Manager + IT Security</td><td>Within 4 hours</td></tr>
+<tr><td>4</td><td>Notify HR Director and CISO (T3/T4 incidents)</td><td>HRIS Manager</td><td>Within 4 hours</td></tr>
+<tr><td>5</td><td>Document incident with root cause analysis</td><td>HRIS Manager</td><td>Within 48 hours</td></tr>
+<tr><td>6</td><td>Implement corrective controls</td><td>HRIS Manager + IT</td><td>Within 1 week</td></tr>
+<tr><td>7</td><td>Post-incident review and process update</td><td>All stakeholders</td><td>Within 2 weeks</td></tr>
+</table>
+</div>
+
+<h2>Part 6: Implementation Checklist</h2>
+<div class="card">
+<ul class="checklist">
+<li>Inventory all existing HRIS documentation (every doc in every location)</li>
+<li>Classify each document using the 4-tier system</li>
+<li>Apply access controls per the Access Control Matrix</li>
+<li>Migrate T3/T4 documents to approved secure platforms</li>
+<li>Enable audit logging on all T3/T4 document locations</li>
+<li>Train HRIS team on classification and handling procedures</li>
+<li>Set up monthly access review cadence for T3/T4</li>
+<li>Create incident response playbook for document breaches</li>
+<li>Establish annual reclassification review cycle</li>
+<li>Document retention and destruction schedule per classification</li>
+</ul>
+</div>
+
+<h2>Document Retention Schedule</h2>
+<table>
+<tr><th>Classification</th><th>Active Period</th><th>Archive Period</th><th>Destruction Method</th></tr>
+<tr><td><span class="tag tag-green">T1 Public</span></td><td>While current</td><td>1 year after superseded</td><td>Standard deletion</td></tr>
+<tr><td><span class="tag tag-cyan">T2 Internal</span></td><td>While current</td><td>2 years after superseded</td><td>Secure deletion</td></tr>
+<tr><td><span class="tag tag-yellow">T3 Confidential</span></td><td>While current</td><td>5 years or per regulation</td><td>Certified destruction</td></tr>
+<tr><td><span class="tag tag-red">T4 Restricted</span></td><td>While current</td><td>7 years or per regulation</td><td>Certified destruction + confirmation</td></tr>
+</table>
+
+<div class="footer">
+  <span>⬡</span> Kaizen OS &copy; 2026 &middot; Turn your job into a system.<br>
+  <span style="font-size:0.75em;color:#333;">Confidential — for licensed buyers only.</span>
+</div>
+</div>
+<script>
+document.querySelectorAll('.accordion').forEach(a=>{
+  a.addEventListener('click',()=>{
+    const b=a.nextElementSibling;
+    b.classList.toggle('open');
+    a.querySelector('.arrow').textContent=b.classList.contains('open')?'▲':'▼';
+  });
+});
+</script>
+</body>
+</html>
